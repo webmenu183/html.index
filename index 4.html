@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2D2018" />
+  <meta name="description" content="MADAR - specialty coffee and light kitchen. Digital menu." />
+  <title>مدار | منيو رقمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --text: #221A15;
+      --text-muted: #766458;
+      --accent: #6F4E37;
+      --accent-dark: #4A3222;
+      --accent-soft: #EFE5D8;
+      --border: #E8DDD0;
+      --badge-popular: #B85D19;
+      --badge-popular-bg: #FCEAD9;
+      --shadow: 0 8px 24px rgba(34, 26, 21, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 34px;
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    /* Language state, CSS driven */
+    input.state-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      direction: rtl;
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    .en-text { display: none; }
+    #lang-ar:checked ~ .app .ar-text { display: inline; }
+
+    #lang-ar:not(:checked) ~ .app {
+      direction: ltr;
+      font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    #lang-ar:not(:checked) ~ .app .en-text { display: inline; }
+    #lang-ar:not(:checked) ~ .app .ar-text { display: none; }
+
+    /* Hero */
+    .hero {
+      background-image:
+        radial-gradient(120% 85% at 88% 0%, rgba(255, 253, 249, 0.10), rgba(255, 253, 249, 0) 62%),
+        linear-gradient(155deg, #2D2018 0%, #523827 100%);
+      color: #FFFDF9;
+      padding: 18px 20px 24px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 28px rgba(45, 32, 24, 0.18);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFDF9;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.4px;
+      transition: background 0.18s ease;
+    }
+    .lang-btn:active { background: rgba(255, 255, 255, 0.24); }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #FAF6F0;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      line-height: 1;
+      padding-bottom: 3px;
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: rgba(255, 253, 249, 0.78);
+      margin-top: 3px;
+      font-weight: 400;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 14px 18px 6px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 13px;
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 16px;
+      padding-inline-start: 39px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: #A2917F; }
+
+    /* Category chips, sticky */
+    .categories {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 18px 12px;
+      background: var(--bg);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .categories.is-stuck {
+      box-shadow: 0 6px 16px rgba(34, 26, 21, 0.07);
+      border-bottom: 1px solid rgba(232, 221, 208, 0.75);
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cat-pill[aria-pressed="true"] {
+      background: var(--accent-dark);
+      color: #FFFDF9;
+      border-color: var(--accent-dark);
+    }
+
+    /* Menu */
+    .menu-section { padding: 0 18px; }
+
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 4px;
+      padding-top: 6px;
+    }
+
+    .menu-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .total-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 11px;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .menu-card:active {
+      transform: scale(0.992);
+      box-shadow: 0 4px 14px rgba(34, 26, 21, 0.07);
+    }
+
+    .item-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .item-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--badge-popular-bg);
+      color: var(--badge-popular);
+    }
+
+    /* Filtering + search */
+    .menu-card.is-hidden,
+    .cat-block.is-hidden { display: none; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 38px 20px 26px;
+      color: var(--text-muted);
+    }
+    .empty-state.is-visible { display: block; }
+    .empty-title { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .empty-sub { font-size: 12.5px; margin-top: 5px; }
+    .empty-reset {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 22px 20px 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero {
+      animation: heroRise 0.45s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero { animation: none; }
+      .menu-card { transition: none; }
+    }
+
+    @media (min-width: 480px) {
+      .brand-title { font-size: 25px; }
+      .item-thumb { width: 64px; height: 64px; font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="lang-ar" class="state-toggle" checked />
+
+  <div class="app">
+    <header class="hero">
+      <div class="top-bar">
+        <div class="open-badge">
+          <span class="dot"></span>
+          <span class="en-text">Open &bull; 8 AM &ndash; 12 AM</span>
+          <span class="ar-text">مفتوح &bull; ٨ ص – ١٢ ص</span>
+        </div>
+        <label for="lang-ar" class="lang-btn" id="langBtn" role="button" tabindex="0" aria-label="Switch language">
+          <span class="en-text">العربية</span>
+          <span class="ar-text">EN</span>
+        </label>
+      </div>
+
+      <div class="brand-row">
+        <div class="logo-mark" aria-hidden="true"><span class="en-text">M</span><span class="ar-text">م</span></div>
+        <div>
+          <h1 class="brand-title">
+            <span class="en-text">MADAR</span>
+            <span class="ar-text">مدار</span>
+          </h1>
+          <p class="brand-subtitle">
+            <span class="en-text">Specialty coffee &amp; light kitchen</span>
+            <span class="ar-text">قهوة مختصة ومطبخ خفيف</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" autocomplete="off" spellcheck="false"
+               placeholder="ابحث في المنيو..." aria-label="Search the menu" />
+      </div>
+    </div>
+
+    <nav class="categories" id="chips" aria-label="Menu sections">
+      <button class="cat-pill" data-cat="all" aria-pressed="true"><span class="en-text">All</span><span class="ar-text">الكل</span></button>
+      <button class="cat-pill" data-cat="hot" aria-pressed="false"><span class="en-text">Hot Coffee</span><span class="ar-text">قهوة ساخنة</span></button>
+      <button class="cat-pill" data-cat="iced" aria-pressed="false"><span class="en-text">Iced Coffee</span><span class="ar-text">قهوة باردة</span></button>
+      <button class="cat-pill" data-cat="drinks" aria-pressed="false"><span class="en-text">Juices &amp; Hot Drinks</span><span class="ar-text">عصائر ومشروبات</span></button>
+      <button class="cat-pill" data-cat="food" aria-pressed="false"><span class="en-text">Breakfast &amp; Sandwiches</span><span class="ar-text">فطور وساندوتشات</span></button>
+      <button class="cat-pill" data-cat="sweet" aria-pressed="false"><span class="en-text">Sweets &amp; Bakery</span><span class="ar-text">حلويات ومخبوزات</span></button>
+    </nav>
+
+    <main class="menu-section" id="menuMain">
+      <div class="menu-head">
+        <h2 class="menu-title">
+          <span class="en-text">Menu</span>
+          <span class="ar-text">المنيو</span>
+        </h2>
+        <span class="total-count" id="totalCount">٣٩ صنف</span>
+      </div>
+
+      <section class="cat-block" data-cat="hot">
+        <div class="section-heading">
+          <h2><span class="en-text">Hot Coffee</span><span class="ar-text">قهوة ساخنة</span></h2>
+          <span class="item-count"><span class="en-text">8 items</span><span class="ar-text">٨ أصناف</span></span>
+        </div>
+        <article class="menu-card" data-cat="hot" data-search="espresso إسبريسو double shot of the house blend. dark chocolate, dried fig, a clean finish. دبل شوت من خلطة البيت. شوكولاتة داكنة وتين مجفف ونهاية نظيفة. espresso shot قهوة سادة">
+          <div class="item-thumb" aria-hidden="true">☕</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Espresso</span><span class="ar-text">إسبريسو</span></h3>
+              <span class="item-price"><span class="en-text">60 EGP</span><span class="ar-text">٦٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Double shot of the house blend. Dark chocolate, dried fig, a clean finish.</span><span class="ar-text">دبل شوت من خلطة البيت. شوكولاتة داكنة وتين مجفف ونهاية نظيفة.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="cortado كورتادو equal parts espresso and warm milk, in a small glass. إسبريسو وحليب دافئ بالتساوي في كوب صغير. milk coffee حليب">
+          <div class="item-thumb" aria-hidden="true">🥛</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Cortado</span><span class="ar-text">كورتادو</span></h3>
+              <span class="item-price"><span class="en-text">75 EGP</span><span class="ar-text">٧٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Equal parts espresso and warm milk, in a small glass.</span><span class="ar-text">إسبريسو وحليب دافئ بالتساوي في كوب صغير.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="flat white فلات وايت double ristretto under a thin layer of silky micro-foam. دبل ريستريتو تحت طبقة رقيقة من الرغوة الناعمة. flat white milk">
+          <div class="item-thumb" aria-hidden="true">☕</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Flat White</span><span class="ar-text">فلات وايت</span></h3>
+              <span class="item-price"><span class="en-text">90 EGP</span><span class="ar-text">٩٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Double ristretto under a thin layer of silky micro-foam.</span><span class="ar-text">دبل ريستريتو تحت طبقة رقيقة من الرغوة الناعمة.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="cappuccino كابتشينو balanced espresso, steamed milk and a soft foam cap. توازن كلاسيكي بين الإسبريسو والحليب المبخر ورغوة خفيفة. foam milk">
+          <div class="item-thumb" aria-hidden="true">☕</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Cappuccino</span><span class="ar-text">كابتشينو</span></h3>
+              <span class="item-price"><span class="en-text">80 EGP</span><span class="ar-text">٨٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Balanced espresso, steamed milk and a soft foam cap.</span><span class="ar-text">توازن كلاسيكي بين الإسبريسو والحليب المبخر ورغوة خفيفة.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="spanish latte سبانش لاتيه house espresso sweetened with condensed milk. our best seller. إسبريسو البيت محلى بالحليب المكثف. الأكثر طلباً عندنا. spanish latte حليب مكثف">
+          <div class="item-thumb" aria-hidden="true">🥛</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Spanish Latte</span><span class="ar-text">سبانش لاتيه</span></h3>
+              <span class="item-price"><span class="en-text">100 EGP</span><span class="ar-text">١٠٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">House espresso sweetened with condensed milk. Our best seller.</span><span class="ar-text">إسبريسو البيت محلى بالحليب المكثف. الأكثر طلباً عندنا.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="mocha موكا espresso, cocoa and steamed milk, finished with dark chocolate. إسبريسو وكاكاو وحليب مبخر مع شوكولاتة داكنة. chocolate cocoa">
+          <div class="item-thumb" aria-hidden="true">🍫</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Mocha</span><span class="ar-text">موكا</span></h3>
+              <span class="item-price"><span class="en-text">105 EGP</span><span class="ar-text">١٠٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Espresso, cocoa and steamed milk, finished with dark chocolate.</span><span class="ar-text">إسبريسو وكاكاو وحليب مبخر مع شوكولاتة داكنة.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="turkish coffee قهوة تركي ground fine and brewed slow on the sand, served with a glass of water. مطحونة ناعم ومحضّرة على الرمل، تُقدّم مع كوب ماء. turkish قهوة عربي">
+          <div class="item-thumb" aria-hidden="true">☕</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Turkish Coffee</span><span class="ar-text">قهوة تركي</span></h3>
+              <span class="item-price"><span class="en-text">45 EGP</span><span class="ar-text">٤٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Ground fine and brewed slow on the sand, served with a glass of water.</span><span class="ar-text">مطحونة ناعم ومحضّرة على الرمل، تُقدّم مع كوب ماء.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="hot" data-search="v60 filter في ٦٠ فلتر single origin, hand poured. ask what is on the grinder today. أحادي المصدر، مصبوب يدوياً. اسأل عن محصول اليوم. filter pour over فلتر">
+          <div class="item-thumb" aria-hidden="true">🫖</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">V60 Filter</span><span class="ar-text">في ٦٠ فلتر</span></h3>
+              <span class="item-price"><span class="en-text">95 EGP</span><span class="ar-text">٩٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Single origin, hand poured. Ask what is on the grinder today.</span><span class="ar-text">أحادي المصدر، مصبوب يدوياً. اسأل عن محصول اليوم.</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cat-block" data-cat="iced">
+        <div class="section-heading">
+          <h2><span class="en-text">Iced Coffee</span><span class="ar-text">قهوة باردة</span></h2>
+          <span class="item-count"><span class="en-text">8 items</span><span class="ar-text">٨ أصناف</span></span>
+        </div>
+        <article class="menu-card" data-cat="iced" data-search="iced spanish latte آيس سبانش لاتيه chilled espresso over ice with sweet creamy milk. إسبريسو بارد على الثلج مع حليب كريمي محلى. iced spanish ice">
+          <div class="item-thumb" aria-hidden="true">🧊</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Spanish Latte</span><span class="ar-text">آيس سبانش لاتيه</span></h3>
+              <span class="item-price"><span class="en-text">110 EGP</span><span class="ar-text">١١٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Chilled espresso over ice with sweet creamy milk.</span><span class="ar-text">إسبريسو بارد على الثلج مع حليب كريمي محلى.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="iced latte آيس لاتيه double espresso, cold milk, plenty of ice. دبل إسبريسو مع حليب بارد وثلج وفير. iced latte">
+          <div class="item-thumb" aria-hidden="true">🧊</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Latte</span><span class="ar-text">آيس لاتيه</span></h3>
+              <span class="item-price"><span class="en-text">95 EGP</span><span class="ar-text">٩٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Double espresso, cold milk, plenty of ice.</span><span class="ar-text">دبل إسبريسو مع حليب بارد وثلج وفير.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="iced americano آيس أمريكانو double espresso over cold filtered water and ice. دبل إسبريسو على ماء بارد مفلتر وثلج. americano black">
+          <div class="item-thumb" aria-hidden="true">🖤</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Americano</span><span class="ar-text">آيس أمريكانو</span></h3>
+              <span class="item-price"><span class="en-text">75 EGP</span><span class="ar-text">٧٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Double espresso over cold filtered water and ice.</span><span class="ar-text">دبل إسبريسو على ماء بارد مفلتر وثلج.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="cold brew كولد برو steeped eighteen hours, low acid, poured over one big cube. منقّع ثمانية عشر ساعة، حموضة خفيفة، يُقدّم على مكعب ثلج كبير. cold brew">
+          <div class="item-thumb" aria-hidden="true">🧋</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Cold Brew</span><span class="ar-text">كولد برو</span></h3>
+              <span class="item-price"><span class="en-text">100 EGP</span><span class="ar-text">١٠٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Steeped eighteen hours, low acid, poured over one big cube.</span><span class="ar-text">منقّع ثمانية عشر ساعة، حموضة خفيفة، يُقدّم على مكعب ثلج كبير.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="iced mocha آيس موكا cocoa, espresso and cold milk with a chocolate drizzle. كاكاو وإسبريسو وحليب بارد مع صوص شوكولاتة. iced mocha chocolate">
+          <div class="item-thumb" aria-hidden="true">🍫</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Mocha</span><span class="ar-text">آيس موكا</span></h3>
+              <span class="item-price"><span class="en-text">115 EGP</span><span class="ar-text">١١٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Cocoa, espresso and cold milk with a chocolate drizzle.</span><span class="ar-text">كاكاو وإسبريسو وحليب بارد مع صوص شوكولاتة.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="iced caramel macchiato آيس كراميل ماكياتو vanilla milk, espresso on top, buttery caramel. حليب بالفانيليا مع إسبريسو وصوص كراميل غني. caramel macchiato">
+          <div class="item-thumb" aria-hidden="true">🍯</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Caramel Macchiato</span><span class="ar-text">آيس كراميل ماكياتو</span></h3>
+              <span class="item-price"><span class="en-text">120 EGP</span><span class="ar-text">١٢٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Vanilla milk, espresso on top, buttery caramel.</span><span class="ar-text">حليب بالفانيليا مع إسبريسو وصوص كراميل غني.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="affogato أفوجاتو a hot double espresso poured over vanilla ice cream. دبل إسبريسو ساخن يُسكب على آيس كريم فانيليا. affogato ice cream">
+          <div class="item-thumb" aria-hidden="true">🍨</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Affogato</span><span class="ar-text">أفوجاتو</span></h3>
+              <span class="item-price"><span class="en-text">95 EGP</span><span class="ar-text">٩٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">A hot double espresso poured over vanilla ice cream.</span><span class="ar-text">دبل إسبريسو ساخن يُسكب على آيس كريم فانيليا.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="iced" data-search="iced matcha latte آيس ماتشا لاتيه ceremonial grade matcha whisked with cold milk. ماتشا يابانية فاخرة مخفوقة مع حليب بارد. matcha green tea ماتشا">
+          <div class="item-thumb" aria-hidden="true">🍵</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Iced Matcha Latte</span><span class="ar-text">آيس ماتشا لاتيه</span></h3>
+              <span class="item-price"><span class="en-text">125 EGP</span><span class="ar-text">١٢٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Ceremonial grade matcha whisked with cold milk.</span><span class="ar-text">ماتشا يابانية فاخرة مخفوقة مع حليب بارد.</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cat-block" data-cat="drinks">
+        <div class="section-heading">
+          <h2><span class="en-text">Juices &amp; Hot Drinks</span><span class="ar-text">عصائر ومشروبات</span></h2>
+          <span class="item-count"><span class="en-text">7 items</span><span class="ar-text">٧ أصناف</span></span>
+        </div>
+        <article class="menu-card" data-cat="drinks" data-search="fresh orange عصير برتقال squeezed to order, nothing added. معصور عند الطلب، بدون أي إضافات. orange juice برتقال">
+          <div class="item-thumb" aria-hidden="true">🍊</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Fresh Orange</span><span class="ar-text">عصير برتقال</span></h3>
+              <span class="item-price"><span class="en-text">70 EGP</span><span class="ar-text">٧٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Squeezed to order, nothing added.</span><span class="ar-text">معصور عند الطلب، بدون أي إضافات.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="lemon &amp;amp; mint ليمون بالنعناع blended with ice, sharp and cold. مخفوق بالثلج، حاد ومنعش. lemon mint ليمون نعناع">
+          <div class="item-thumb" aria-hidden="true">🍋</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Lemon &amp; Mint</span><span class="ar-text">ليمون بالنعناع</span></h3>
+              <span class="item-price"><span class="en-text">60 EGP</span><span class="ar-text">٦٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Blended with ice, sharp and cold.</span><span class="ar-text">مخفوق بالثلج، حاد ومنعش.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="mango عصير مانجو seasonal and thick, from real fruit. موسمي وثقيل، من فاكهة حقيقية. mango juice مانجو">
+          <div class="item-thumb" aria-hidden="true">🥭</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Mango</span><span class="ar-text">عصير مانجو</span></h3>
+              <span class="item-price"><span class="en-text">85 EGP</span><span class="ar-text">٨٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Seasonal and thick, from real fruit.</span><span class="ar-text">موسمي وثقيل، من فاكهة حقيقية.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="hibiscus كركديه chilled and lightly sweetened. بارد ومحلى بشكل خفيف. karkadeh hibiscus كركديه">
+          <div class="item-thumb" aria-hidden="true">🌺</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Hibiscus</span><span class="ar-text">كركديه</span></h3>
+              <span class="item-price"><span class="en-text">50 EGP</span><span class="ar-text">٥٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Chilled and lightly sweetened.</span><span class="ar-text">بارد ومحلى بشكل خفيف.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="sahlab سحلب warm milk, cinnamon, pistachio and coconut. حليب دافئ بالقرفة والفستق وجوز الهند. sahlab سحلب">
+          <div class="item-thumb" aria-hidden="true">🥛</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Sahlab</span><span class="ar-text">سحلب</span></h3>
+              <span class="item-price"><span class="en-text">65 EGP</span><span class="ar-text">٦٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Warm milk, cinnamon, pistachio and coconut.</span><span class="ar-text">حليب دافئ بالقرفة والفستق وجوز الهند.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="hot chocolate شوكولاتة ساخنة melted dark chocolate with steamed milk. شوكولاتة داكنة مذابة مع حليب مبخر. hot chocolate">
+          <div class="item-thumb" aria-hidden="true">🍫</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Hot Chocolate</span><span class="ar-text">شوكولاتة ساخنة</span></h3>
+              <span class="item-price"><span class="en-text">85 EGP</span><span class="ar-text">٨٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Melted dark chocolate with steamed milk.</span><span class="ar-text">شوكولاتة داكنة مذابة مع حليب مبخر.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="drinks" data-search="sparkling water مياه فوارة chilled bottle, served with lemon on the side. زجاجة باردة تُقدّم مع ليمون على الجانب. water sparkling مياه">
+          <div class="item-thumb" aria-hidden="true">💧</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Sparkling Water</span><span class="ar-text">مياه فوارة</span></h3>
+              <span class="item-price"><span class="en-text">35 EGP</span><span class="ar-text">٣٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Chilled bottle, served with lemon on the side.</span><span class="ar-text">زجاجة باردة تُقدّم مع ليمون على الجانب.</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cat-block" data-cat="food">
+        <div class="section-heading">
+          <h2><span class="en-text">Breakfast &amp; Sandwiches</span><span class="ar-text">فطور وساندوتشات</span></h2>
+          <span class="item-count"><span class="en-text">9 items</span><span class="ar-text">٩ أصناف</span></span>
+        </div>
+        <article class="menu-card" data-cat="food" data-search="egyptian breakfast فطور مصري foul, falafel, eggs, white cheese, baladi bread and pickles. فول وطعمية وبيض وجبنة قريش وعيش بلدي ومخلل. breakfast foul falafel فطور فول طعمية">
+          <div class="item-thumb" aria-hidden="true">🥘</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Egyptian Breakfast</span><span class="ar-text">فطور مصري</span></h3>
+              <span class="item-price"><span class="en-text">165 EGP</span><span class="ar-text">١٦٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Foul, falafel, eggs, white cheese, baladi bread and pickles.</span><span class="ar-text">فول وطعمية وبيض وجبنة قريش وعيش بلدي ومخلل.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="shakshuka شكشوكة eggs poached in spiced tomato, with warm baladi bread. بيض مطهو في صلصة طماطم متبلة مع عيش بلدي سخن. shakshuka eggs طماطم">
+          <div class="item-thumb" aria-hidden="true">🍅</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Shakshuka</span><span class="ar-text">شكشوكة</span></h3>
+              <span class="item-price"><span class="en-text">130 EGP</span><span class="ar-text">١٣٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Eggs poached in spiced tomato, with warm baladi bread.</span><span class="ar-text">بيض مطهو في صلصة طماطم متبلة مع عيش بلدي سخن.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="halloumi sandwich ساندوتش حلومي grilled halloumi, tomato, mint and olive oil on sourdough. حلومي مشوي وطماطم ونعناع وزيت زيتون على خبز ساوردو. halloumi cheese sandwich حلومي">
+          <div class="item-thumb" aria-hidden="true">🧀</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Halloumi Sandwich</span><span class="ar-text">ساندوتش حلومي</span></h3>
+              <span class="item-price"><span class="en-text">120 EGP</span><span class="ar-text">١٢٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Grilled halloumi, tomato, mint and olive oil on sourdough.</span><span class="ar-text">حلومي مشوي وطماطم ونعناع وزيت زيتون على خبز ساوردو.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="chicken pesto panini بانيني فراخ بيستو grilled chicken, basil pesto and mozzarella, pressed hot. فراخ مشوية وبيستو ريحان وموتزاريلا، مضغوط ساخن. chicken pesto panini فراخ">
+          <div class="item-thumb" aria-hidden="true">🥖</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Chicken Pesto Panini</span><span class="ar-text">بانيني فراخ بيستو</span></h3>
+              <span class="item-price"><span class="en-text">150 EGP</span><span class="ar-text">١٥٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Grilled chicken, basil pesto and mozzarella, pressed hot.</span><span class="ar-text">فراخ مشوية وبيستو ريحان وموتزاريلا، مضغوط ساخن.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="tuna sandwich ساندوتش تونة tuna, lemon, olive oil and red onion on toasted bread. تونة وليمون وزيت زيتون وبصل أحمر على خبز محمص. tuna sandwich تونة">
+          <div class="item-thumb" aria-hidden="true">🥪</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Tuna Sandwich</span><span class="ar-text">ساندوتش تونة</span></h3>
+              <span class="item-price"><span class="en-text">105 EGP</span><span class="ar-text">١٠٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Tuna, lemon, olive oil and red onion on toasted bread.</span><span class="ar-text">تونة وليمون وزيت زيتون وبصل أحمر على خبز محمص.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="turkey &amp;amp; cheese croissant كرواسون تركي وجبنة smoked turkey and melted cheese in a butter croissant. تركي مدخن وجبنة سايحة في كرواسون زبدة. turkey cheese croissant تركي">
+          <div class="item-thumb" aria-hidden="true">🥐</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Turkey &amp; Cheese Croissant</span><span class="ar-text">كرواسون تركي وجبنة</span></h3>
+              <span class="item-price"><span class="en-text">110 EGP</span><span class="ar-text">١١٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Smoked turkey and melted cheese in a butter croissant.</span><span class="ar-text">تركي مدخن وجبنة سايحة في كرواسون زبدة.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="avocado toast توست أفوكادو smashed avocado, chili, lemon and pumpkin seeds on sourdough. أفوكادو مهروس مع شطة وليمون وبذور قرع على ساوردو. avocado toast أفوكادو">
+          <div class="item-thumb" aria-hidden="true">🥑</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Avocado Toast</span><span class="ar-text">توست أفوكادو</span></h3>
+              <span class="item-price"><span class="en-text">125 EGP</span><span class="ar-text">١٢٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Smashed avocado, chili, lemon and pumpkin seeds on sourdough.</span><span class="ar-text">أفوكادو مهروس مع شطة وليمون وبذور قرع على ساوردو.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="falafel plate طبق طعمية six pieces with tahini, tomato and pickles. ست قطع مع طحينة وطماطم ومخلل. falafel taameya طعمية">
+          <div class="item-thumb" aria-hidden="true">🧆</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Falafel Plate</span><span class="ar-text">طبق طعمية</span></h3>
+              <span class="item-price"><span class="en-text">70 EGP</span><span class="ar-text">٧٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Six pieces with tahini, tomato and pickles.</span><span class="ar-text">ست قطع مع طحينة وطماطم ومخلل.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="food" data-search="cheese omelette أومليت جبنة three eggs, white cheese, served with baladi bread. ثلاث بيضات وجبنة قريش تُقدّم مع عيش بلدي. omelette eggs أومليت">
+          <div class="item-thumb" aria-hidden="true">🍳</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Cheese Omelette</span><span class="ar-text">أومليت جبنة</span></h3>
+              <span class="item-price"><span class="en-text">95 EGP</span><span class="ar-text">٩٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Three eggs, white cheese, served with baladi bread.</span><span class="ar-text">ثلاث بيضات وجبنة قريش تُقدّم مع عيش بلدي.</span></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cat-block" data-cat="sweet">
+        <div class="section-heading">
+          <h2><span class="en-text">Sweets &amp; Bakery</span><span class="ar-text">حلويات ومخبوزات</span></h2>
+          <span class="item-count"><span class="en-text">7 items</span><span class="ar-text">٧ أصناف</span></span>
+        </div>
+        <article class="menu-card" data-cat="sweet" data-search="butter croissant كرواسون زبدة laminated with french butter, baked every morning. مورّق بزبدة فرنسية، يُخبز كل صباح. croissant butter كرواسون">
+          <div class="item-thumb" aria-hidden="true">🥐</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Butter Croissant</span><span class="ar-text">كرواسون زبدة</span></h3>
+              <span class="item-price"><span class="en-text">60 EGP</span><span class="ar-text">٦٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Laminated with French butter, baked every morning.</span><span class="ar-text">مورّق بزبدة فرنسية، يُخبز كل صباح.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="chocolate chip cookie كوكيز شوكولاتة soft baked with dark chocolate chunks and sea salt. طري بقطع شوكولاتة داكنة ورشة ملح بحري. cookie chocolate كوكيز">
+          <div class="item-thumb" aria-hidden="true">🍪</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Chocolate Chip Cookie</span><span class="ar-text">كوكيز شوكولاتة</span></h3>
+              <span class="item-price"><span class="en-text">50 EGP</span><span class="ar-text">٥٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Soft baked with dark chocolate chunks and sea salt.</span><span class="ar-text">طري بقطع شوكولاتة داكنة ورشة ملح بحري.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="basbousa بسبوسة semolina cake, syrup and coconut. بسبوسة سميد بالشربات وجوز الهند. basbousa semolina بسبوسة">
+          <div class="item-thumb" aria-hidden="true">🧁</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Basbousa</span><span class="ar-text">بسبوسة</span></h3>
+              <span class="item-price"><span class="en-text">55 EGP</span><span class="ar-text">٥٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Semolina cake, syrup and coconut.</span><span class="ar-text">بسبوسة سميد بالشربات وجوز الهند.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="om ali أم علي baked with milk, nuts and raisins. enough for two. مخبوزة بالحليب والمكسرات والزبيب. تكفي شخصين. om ali أم علي">
+          <div class="item-thumb" aria-hidden="true">🥣</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Om Ali</span><span class="ar-text">أم علي</span></h3>
+              <span class="item-price"><span class="en-text">110 EGP</span><span class="ar-text">١١٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Baked with milk, nuts and raisins. Enough for two.</span><span class="ar-text">مخبوزة بالحليب والمكسرات والزبيب. تكفي شخصين.</span></p>
+            <div class="badges"><span class="badge"><span class="en-text">Popular</span><span class="ar-text">الأكثر طلباً</span></span></div>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="cheesecake تشيز كيك baked new york style with berry compote. تشيز كيك مخبوز على الطريقة النيويوركية مع كومبوت توت. cheesecake تشيز">
+          <div class="item-thumb" aria-hidden="true">🍰</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Cheesecake</span><span class="ar-text">تشيز كيك</span></h3>
+              <span class="item-price"><span class="en-text">120 EGP</span><span class="ar-text">١٢٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Baked New York style with berry compote.</span><span class="ar-text">تشيز كيك مخبوز على الطريقة النيويوركية مع كومبوت توت.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="brownie براوني warm and fudgy, served with a scoop of vanilla. دافئ وطري من الداخل، يُقدّم مع سكوب فانيليا. brownie chocolate براوني">
+          <div class="item-thumb" aria-hidden="true">🍫</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Brownie</span><span class="ar-text">براوني</span></h3>
+              <span class="item-price"><span class="en-text">95 EGP</span><span class="ar-text">٩٥ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Warm and fudgy, served with a scoop of vanilla.</span><span class="ar-text">دافئ وطري من الداخل، يُقدّم مع سكوب فانيليا.</span></p>
+          </div>
+        </article>
+        <article class="menu-card" data-cat="sweet" data-search="date cake كيكة التمر sticky date cake with warm caramel sauce. كيكة تمر طرية مع صوص كراميل دافئ. date cake تمر">
+          <div class="item-thumb" aria-hidden="true">🍮</div>
+          <div class="item-info">
+            <div class="item-top">
+              <h3 class="item-name"><span class="en-text">Date Cake</span><span class="ar-text">كيكة التمر</span></h3>
+              <span class="item-price"><span class="en-text">100 EGP</span><span class="ar-text">١٠٠ ج.م</span></span>
+            </div>
+            <p class="item-desc"><span class="en-text">Sticky date cake with warm caramel sauce.</span><span class="ar-text">كيكة تمر طرية مع صوص كراميل دافئ.</span></p>
+          </div>
+        </article>
+      </section>
+
+      <div class="empty-state" id="emptyState">
+        <p class="empty-title">
+          <span class="en-text">Nothing matches that</span>
+          <span class="ar-text">لا يوجد صنف بهذا الاسم</span>
+        </p>
+        <p class="empty-sub">
+          <span class="en-text">Try a shorter word, or clear the search.</span>
+          <span class="ar-text">جرّب كلمة أقصر، أو امسح البحث.</span>
+        </p>
+        <button class="empty-reset" id="emptyReset" type="button">
+          <span class="en-text">Clear search</span>
+          <span class="ar-text">مسح البحث</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <span class="en-text">Prices include tax &bull; Ask us about oat, almond and lactose-free milk</span>
+        <span class="ar-text">الأسعار شاملة الضريبة &bull; اسألنا عن حليب الشوفان واللوز وخالي اللاكتوز</span>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var langToggle = document.getElementById('lang-ar');
+      var langBtn = document.getElementById('langBtn');
+      var searchInput = document.getElementById('searchInput');
+      var chipBar = document.getElementById('chips');
+      var chips = Array.prototype.slice.call(chipBar.querySelectorAll('.cat-pill'));
+      var blocks = Array.prototype.slice.call(document.querySelectorAll('.cat-block'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.menu-card'));
+      var totalEl = document.getElementById('totalCount');
+      var emptyEl = document.getElementById('emptyState');
+      var emptyReset = document.getElementById('emptyReset');
+      var activeCat = 'all';
+      var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+      function isAr() { return langToggle.checked; }
+
+      function fmt(n) {
+        var s = String(n);
+        if (!isAr()) { return s; }
+        return s.replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); });
+      }
+
+      function itemsLabel(n) {
+        if (isAr()) {
+          if (n === 1) { return 'صنف واحد'; }
+          if (n === 2) { return 'صنفان'; }
+          if (n >= 3 && n <= 10) { return fmt(n) + ' أصناف'; }
+          return fmt(n) + ' صنف';
+        }
+        return fmt(n) + (n === 1 ? ' item' : ' items');
+      }
+
+      function resultsLabel(n) {
+        if (n === 0) { return isAr() ? 'لا نتائج' : 'no results'; }
+        if (isAr()) {
+          if (n === 1) { return 'نتيجة واحدة'; }
+          if (n === 2) { return 'نتيجتان'; }
+          if (n >= 3 && n <= 10) { return fmt(n) + ' نتائج'; }
+          return fmt(n) + ' نتيجة';
+        }
+        return fmt(n) + (n === 1 ? ' result' : ' results');
+      }
+
+      // Loose match: strips Arabic diacritics and unifies alef / ya / ta marbuta.
+      function norm(s) {
+        return s.toLowerCase()
+          .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+          .replace(/[أإآٱ]/g, 'ا')
+          .replace(/ى/g, 'ي')
+          .replace(/ة/g, 'ه')
+          .replace(/ؤ/g, 'و')
+          .replace(/ئ/g, 'ي')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      cards.forEach(function (card) {
+        card.dataset.norm = norm(card.dataset.search || '');
+      });
+
+      function apply() {
+        var q = norm(searchInput.value);
+        var total = 0;
+
+        blocks.forEach(function (block) {
+          var shown = 0;
+          Array.prototype.forEach.call(block.querySelectorAll('.menu-card'), function (card) {
+            var okCat = activeCat === 'all' || card.dataset.cat === activeCat;
+            var okSearch = !q || card.dataset.norm.indexOf(q) !== -1;
+            var show = okCat && okSearch;
+            card.classList.toggle('is-hidden', !show);
+            if (show) { shown++; }
+          });
+          block.classList.toggle('is-hidden', shown === 0);
+          block.querySelector('.item-count').textContent = itemsLabel(shown);
+          total += shown;
+        });
+
+        totalEl.textContent = q ? resultsLabel(total) : itemsLabel(total);
+
+        emptyEl.classList.toggle('is-visible', total === 0);
+      }
+
+      // Sticky chip bar shadow
+      var ticking = false;
+      function onScroll() {
+        if (ticking) { return; }
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var r = chipBar.getBoundingClientRect();
+          chipBar.classList.toggle('is-stuck', r.top <= 0.5);
+          ticking = false;
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Category chips
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCat = chip.dataset.cat;
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+          chip.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+          apply();
+
+          var head = document.querySelector('.menu-head');
+          var headTop = head.getBoundingClientRect().top;
+          if (headTop < chipBar.offsetHeight) {
+            window.scrollTo({
+              top: window.scrollY + headTop - chipBar.offsetHeight - 6,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Search
+      searchInput.addEventListener('input', function () {
+        if (searchInput.value.trim() && activeCat !== 'all') {
+          activeCat = 'all';
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', c.dataset.cat === 'all' ? 'true' : 'false');
+          });
+        }
+        apply();
+      });
+      emptyReset.addEventListener('click', function () {
+        searchInput.value = '';
+        activeCat = 'all';
+        chips.forEach(function (c) {
+          c.setAttribute('aria-pressed', c.dataset.cat === 'all' ? 'true' : 'false');
+        });
+        apply();
+        searchInput.focus();
+      });
+
+      // Language
+      function syncLang() {
+        var ar = isAr();
+        document.documentElement.lang = ar ? 'ar' : 'en';
+        document.documentElement.dir = ar ? 'rtl' : 'ltr';
+        searchInput.placeholder = ar ? 'ابحث في المنيو...' : 'Search the menu...';
+        apply();
+      }
+      langToggle.addEventListener('change', syncLang);
+      langBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          langToggle.checked = !langToggle.checked;
+          syncLang();
+        }
+      });
+
+      syncLang();
+    })();
+  </script>
+</body>
+</html>
